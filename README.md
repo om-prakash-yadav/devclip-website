@@ -1,6 +1,6 @@
 # DevClip website
 
-The landing page for [DevClip](../), the AI clipboard and context bar for Windows.
+The landing page for [DevClip](https://github.com/om-prakash-yadav/devclip), the AI clipboard and context bar for Windows.
 Vite + React + Tailwind; a static site, ready for Vercel.
 
 ```sh

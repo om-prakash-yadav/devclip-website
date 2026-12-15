@@ -1,5 +1,5 @@
 /** Where the app lives. Set REPO_URL to the GitHub repository. */
-export const REPO_URL = "https://github.com/OWNER/REPO";
+export const REPO_URL = "https://github.com/om-prakash-yadav/devclip";
 
 /**
  * Always the newest installer: GitHub redirects `releases/latest/download/<name>`
