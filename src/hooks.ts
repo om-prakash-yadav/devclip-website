@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
+/**
+ * Screenshot mode, for README images: `?still` turns animation off, and
+ * `?still&<timeline>=<step>` freezes a named demo at a step.
+ */
+const PARAMS = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+export const STILL = PARAMS.has("still");
+export const SHOT = PARAMS.get("shot");
+
 /** True once the element has scrolled into view (and stays true). */
 export function useInView<T extends Element>(margin = "0px 0px -12% 0px") {
   const ref = useRef<T>(null);
@@ -44,14 +52,15 @@ export const prefersReducedMotion = () =>
  * `i` lasts in ms. Pauses while `running` is false. With reduced motion, rests
  * on `restStep`.
  */
-export function useTimeline(durations: number[], running: boolean, restStep = durations.length - 1) {
+export function useTimeline(durations: number[], running: boolean, restStep = durations.length - 1, name?: string) {
   const [step, setStep] = useState(0);
-  const reduced = prefersReducedMotion();
+  const reduced = prefersReducedMotion() || STILL;
   useEffect(() => {
     if (reduced || !running) return;
     const t = window.setTimeout(() => setStep((s) => (s + 1) % durations.length), durations[step]);
     return () => window.clearTimeout(t);
   }, [step, running, durations, reduced]);
+  if (STILL && name && PARAMS.has(name)) return Number(PARAMS.get(name));
   return reduced ? restStep : step;
 }
 
@@ -63,7 +72,7 @@ export function useTyped(text: string, active: boolean, msPerChar = 28) {
       setN(0);
       return;
     }
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || STILL) {
       setN(text.length);
       return;
     }

@@ -36,23 +36,8 @@ export function ContextBar() {
           Rewrite for the text you select, controls for what's playing. Clicking it never takes focus from your app.
         </SectionHeader>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          <Reveal>
-            <FeatureCard
-              title="File quick actions"
-              body="Select files in File Explorer and the bar offers what makes sense: convert images to PNG or JPG, combine them into a PDF, resize, zip, or copy their paths."
-            >
-              <FilesScene />
-            </FeatureCard>
-          </Reveal>
-          <Reveal delay={100}>
-            <FeatureCard
-              title="Media controls & picture-in-picture"
-              body="Control Spotify, YouTube or any player. Expand it for a full seek bar, and pop browser videos out to picture-in-picture with one click."
-            >
-              <MediaScene />
-            </FeatureCard>
-          </Reveal>
+        <div className="mt-16">
+          <BarCards />
         </div>
 
         <Reveal className="mt-8">
@@ -69,6 +54,30 @@ export function ContextBar() {
   );
 }
 
+export function BarCards() {
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+
+          <Reveal>
+            <FeatureCard
+              title="File quick actions"
+              body="Select files in File Explorer and the bar offers what makes sense: convert images to PNG or JPG, combine them into a PDF, resize, zip, or copy their paths."
+            >
+              <FilesScene />
+            </FeatureCard>
+          </Reveal>
+          <Reveal delay={100}>
+            <FeatureCard
+              title="Media controls & picture-in-picture"
+              body="Control Spotify, YouTube or any player. Expand it for a full seek bar, and pop browser videos out to picture-in-picture with one click."
+            >
+              <MediaScene />
+            </FeatureCard>
+          </Reveal>
+    </div>
+  );
+}
+
 function FeatureCard({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.02]">
@@ -82,12 +91,12 @@ function FeatureCard({ title, body, children }: { title: string; body: string; c
 }
 
 const PHOTOS = ["from-orange-400 to-rose-500", "from-sky-400 to-indigo-500", "from-emerald-400 to-teal-600", "from-fuchsia-400 to-violet-600"];
-const NAMES = ["beach.heic", "skyline.webp", "forest.png", "concert.jpg"];
+const NAMES = ["beach.bmp", "skyline.webp", "forest.png", "concert.jpg"];
 
 function FilesScene() {
   const [ref, visible] = useVisible<HTMLDivElement>();
   // none selected → selected → pressing PDF → saved
-  const step = useTimeline([1300, 1500, 1200, 2600], visible, 3);
+  const step = useTimeline([1300, 1500, 1200, 2600], visible, 3, "files");
   const selected = step >= 1;
   const chips: { icon: ReactNode; label: string; id: string }[] = [
     { id: "png", icon: <ConvertIcon className="h-4 w-4" />, label: "Convert to PNG" },
@@ -157,7 +166,7 @@ function FilesScene() {
 function MediaScene() {
   const [ref, visible] = useVisible<HTMLDivElement>();
   // collapsed → expanded → PiP pressed → floating video
-  const step = useTimeline([1600, 2600, 700, 3000], visible, 3);
+  const step = useTimeline([1600, 2600, 700, 3000], visible, 3, "media");
   const expanded = step >= 1;
   const pip = step === 3;
   return (

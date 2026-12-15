@@ -46,9 +46,9 @@ export function Palette() {
   );
 }
 
-function PaletteScene() {
+export function PaletteScene() {
   const [ref, visible] = useVisible<HTMLDivElement>();
-  const step = useTimeline(DURATIONS, visible, 3);
+  const step = useTimeline(DURATIONS, visible, 3, "palette");
   const query = useTyped(QUERY, step === 0, 45);
   const shownQuery = step === 0 ? query : QUERY;
   const list = step === 0 ? ALL : [ALL[2], ...ALL.filter((_, i) => i !== 2)];
@@ -123,7 +123,7 @@ function PaletteScene() {
           </div>
           <div className="flex h-9 items-center gap-5 border-t border-zinc-800/80 bg-zinc-900/40 px-5 text-[11px] text-zinc-500">
             <span>↵ Paste</span>
-            <span>Ctrl+K AI actions</span>
+            <span>Tab AI actions</span>
             <span className="hidden sm:inline">Ctrl+P Pin</span>
             <span className="ml-auto hidden sm:inline">Text · images · files</span>
           </div>
@@ -186,13 +186,13 @@ const TINTS: Record<string, string> = {
   violet: "text-violet-300",
 };
 
-function AiActions() {
+export function AiActions() {
   return (
     <div className="mt-24">
       <Reveal className="text-center">
         <h3 className="text-2xl font-bold tracking-tight text-white">One keystroke from an answer</h3>
         <p className="mt-2 text-zinc-400">
-          AI actions suggested for what you copied. Open them with <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.
+          AI actions suggested for what you copied. Open them with <Kbd>Tab</Kbd>.
         </p>
       </Reveal>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -217,9 +217,9 @@ function AiActions() {
   );
 }
 
-function SecretGuard() {
+export function SecretGuard() {
   const [ref, visible] = useVisible<HTMLDivElement>();
-  const step = useTimeline([1800, 2600], visible, 1);
+  const step = useTimeline([1800, 2600], visible, 1, "guard");
   return (
     <Reveal className="mt-24">
       <div ref={ref} className="border-gradient grid items-center gap-8 rounded-3xl p-7 sm:p-10 md:grid-cols-2">

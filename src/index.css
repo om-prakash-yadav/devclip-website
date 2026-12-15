@@ -234,3 +234,13 @@ body {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Screenshot mode (?still): no motion, everything shown. */
+html.still *,
+html.still *::before,
+html.still *::after {
+  transition: none !important;
+  animation: none !important;
+}
+html.still .reveal { opacity: 1; transform: none; }
+html.still .caret { display: none; }

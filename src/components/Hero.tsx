@@ -118,7 +118,7 @@ const CLIPS: { type: ClipType; text: string; time: string }[] = [
 ];
 
 /** A stylized desktop: an app window, the palette floating over it, and the bar docked at the bottom. */
-function DesktopScene() {
+export function DesktopScene() {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[radial-gradient(ellipse_at_20%_0%,#2a1d4a_0%,transparent_55%),radial-gradient(ellipse_at_90%_30%,#0c3550_0%,transparent_50%),#0b0b10] shadow-[0_40px_120px_-30px_rgba(124,58,237,0.45)]">
       <div className="relative h-[430px] sm:h-[480px]">
@@ -176,7 +176,7 @@ function DesktopScene() {
             </div>
             <div className="flex h-8 items-center gap-4 border-t border-zinc-800/80 bg-zinc-900/40 px-4 text-[10.5px] text-zinc-500">
               <span>↵ Paste</span>
-              <span>Ctrl+K AI actions</span>
+              <span>Tab AI actions</span>
               <span className="hidden sm:inline">Ctrl+P Pin</span>
             </div>
           </div>

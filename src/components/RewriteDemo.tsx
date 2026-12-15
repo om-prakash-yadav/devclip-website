@@ -28,15 +28,15 @@ export function RewriteDemo() {
         >
           Fix typos, grammar and awkward wording right where you're writing. It keeps your tone, language and formatting.
         </SectionHeader>
-        <Scene />
+        <RewriteScene />
       </div>
     </section>
   );
 }
 
-function Scene() {
+export function RewriteScene() {
   const [sceneRef, visible] = useVisible<HTMLDivElement>();
-  const step = useTimeline(DURATIONS, visible, 5);
+  const step = useTimeline(DURATIONS, visible, 5, "rewrite");
   const typed = useTyped(BEFORE, step === 0, 32);
   const activeCard = step <= 1 ? 0 : step === 2 ? 1 : 2;
 
