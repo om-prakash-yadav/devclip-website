@@ -7,7 +7,7 @@ if (!repo) throw Error("Pass the path to the DevClip git checkout");
 function git(...args) {
   return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" });
 }
-const revision = git("rev-parse", "v0.2.0^{commit}").trim();
+const revision = git("rev-parse", "v0.2.1^{commit}").trim();
 const files = git("ls-tree", "--name-only", "-r", revision, "src")
   .trim()
   .split("\n");

@@ -66,7 +66,7 @@ const demos = [
     icon: CalendarDays,
     title: "Stay in the draft when the next call starts.",
     description:
-      "Check your Google Calendar agenda, see a desktop reminder and pause your music without switching apps. Media controls depend on your Windows player.",
+      "Check your agenda, see a desktop reminder and pause your music without switching apps. Google Calendar is in beta. Sign-in may be limited while Google reviews access.",
     scenes: ["events", "media"],
   },
   {

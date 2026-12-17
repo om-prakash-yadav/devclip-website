@@ -13,7 +13,7 @@ const faq = [
   ],
   [
     "Do I need a Google account?",
-    "Only for Calendar. This release requires your own Google Desktop OAuth client JSON. Connect it in Settings → Calendar to grant read-only calendar and event access.",
+    "Only for the optional Calendar beta. Choose Settings → Calendar → Connect Google and review both read-only permissions. Google verification is pending, so sign-in may show a warning or be unavailable. You can preview reminders without connecting.",
   ],
   [
     "Can I move the bar?",

@@ -10,7 +10,7 @@
 
 ## Nine ways to try DevClip
 
-Each scene uses React components from [DevClip v0.2.0](https://github.com/om-prakash-yadav/devclip/tree/v0.2.0/src). Follow the animated pointer or click a control to take over. Replay resets the sample desktop. Reduced motion leaves playback up to you.
+Each scene uses React components from [DevClip v0.2.1](https://github.com/om-prakash-yadav/devclip/tree/v0.2.1/src). Follow the animated pointer or click a control to take over. Replay resets the sample desktop. Reduced motion leaves playback up to you.
 
 | Walkthrough | Try it |
 | --- | --- |
