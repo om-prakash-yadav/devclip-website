@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2=".92" y2=".6"><stop stop-color="#ffa482"/><stop offset=".34" stop-color="#ffc2ce"/><stop offset=".68" stop-color="#b499ff"/><stop offset="1" stop-color="#6fa9ff"/></linearGradient>
+  <linearGradient id="fold" x1="0" y1="0" x2=".78" y2=".96"><stop stop-color="#ffe4c2"/><stop offset=".2" stop-color="#ff93c1"/><stop offset=".48" stop-color="#a255fc"/><stop offset=".74" stop-color="#4724bd"/><stop offset="1" stop-color="#2728a2"/></linearGradient>
+  <linearGradient id="cool" x1=".1" y1=".2" x2=".85" y2=".64"><stop stop-color="#e9e4ff"/><stop offset=".33" stop-color="#b38cff"/><stop offset=".51" stop-color="#5949e0"/><stop offset=".76" stop-color="#3226a4"/><stop offset="1" stop-color="#7868ff"/></linearGradient>
+  <linearGradient id="light" x1="0" x2=".24" y2=".97"><stop stop-color="#c7faff"/><stop offset=".23" stop-color="#78ccff"/><stop offset=".56" stop-color="#5583ff"/><stop offset="1" stop-color="#351aaf"/></linearGradient>
+  <linearGradient id="ice" x1=".2" y1="0" x2=".8" y2=".7"><stop stop-color="#ffaac3"/><stop offset=".37" stop-color="#794df9"/><stop offset=".85" stop-color="#3534bc"/><stop offset="1" stop-color="#151389"/></linearGradient>
+ </defs>
+ <rect width="1200" height="600" fill="url(#sky)"/>
+ <path fill="url(#fold)" d="M-60 57C185 551 545-211 816 76C1027 297 595 418 1281 400V650H-60Z"/>
+ <path fill="url(#ice)" d="M-16 157C114 453 593-129 682 20C876 302 531 395 1053 670H-16Z"/>
+ <path fill="url(#cool)" d="M-50 420C243 522 468 35 657 62C799 82 540 231 859 601H-50Z"/>
+ <path fill="url(#light)" d="M454 663C231 407 1038-194 1080 60C1103 211 792 378 1290 398V630Z"/>
+ <path fill="url(#cool)" d="M489 630C451 299 1288-259 1236 181C1178 379 747 400 1048 633Z"/>
+ <path fill="url(#light)" d="M456 650C649 193 758 465 1233 137V676Z"/>
+ <path fill="url(#ice)" d="M-20 365C381 35 601 616 1220 319V670H-20Z"/>
+ <path fill="url(#fold)" d="M-20 356Q115 214 367 375T853 658H-20Z"/>
+ <path fill="url(#cool)" d="M-10 455C207 285 347 353 634 605H-10Z"/>
+ <path fill="url(#light)" d="M198 611C571 400 795 673 1220 371V650Z"/>
+</svg>

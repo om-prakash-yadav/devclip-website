@@ -8,4 +8,4 @@ export const REPO_URL = "https://github.com/om-prakash-yadav/devclip";
  */
 export const DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/DevClip-Setup.exe`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
