@@ -1,51 +1,51 @@
 <div align="center">
 
-# DevClip website
+# DevClip for Windows
 
-**An interactive tour of the Windows clipboard bar.**
+**Try the clipboard bar in your browser.**
 
-[Live website](https://devclip-two.vercel.app/) · [App source](https://github.com/om-prakash-yadav/devclip) · [Windows releases](https://github.com/om-prakash-yadav/devclip/releases)
-
-[![DevClip desktop bar and Focus Grove illustration](docs/devclip.svg)](https://devclip-two.vercel.app/)
+[Open the live tour](https://devclip-two.vercel.app/) · [Desktop source](https://github.com/om-prakash-yadav/devclip) · [Windows releases](https://github.com/om-prakash-yadav/devclip/releases)
 
 </div>
 
-## Explore the demos
+## Nine ways to try DevClip
 
-Click a recent clip to paste into a sample message, search through example history, scale a wallpaper or grow a tree in Focus Grove. The page uses sample content throughout. It does not read the visitor’s clipboard, upload images, connect calendars or make AI requests.
+Each scene uses React components from [DevClip v0.2.0](https://github.com/om-prakash-yadav/devclip/tree/v0.2.0/src). Follow the animated pointer or click a control to take over. Replay resets the sample desktop. Reduced motion leaves playback up to you.
 
-| Experience | Implementation |
+| Walkthrough | Try it |
 | --- | --- |
-| Desktop with clickable clips and a message draft | [Hero.tsx](src/components/Hero.tsx) |
-| History filters, image tools, media and agenda | [ContextBar.tsx](src/components/ContextBar.tsx) |
-| Illustrated focus tree and moving landscape | [Landscape.tsx](src/components/Landscape.tsx) |
-| Writing styles and example replies | [RewriteDemo.tsx](src/components/RewriteDemo.tsx) |
-| FAQ, Windows downloads and project links | [Sections.tsx](src/components/Sections.tsx) |
-| Responsive layout and reduced motion | [index.css](src/index.css) |
+| [Quick paste](https://devclip-two.vercel.app/) | Hover over a clip, paste it into a project update and see it move to the front. |
+| [History](https://devclip-two.vercel.app/#history) | Filter for links and recover a GitHub URL. |
+| [Rewrite and AI actions](https://devclip-two.vercel.app/#ai) | Polish a draft or turn meeting notes into a checklist. |
+| [Images](https://devclip-two.vercel.app/#images) | Resize two screenshots and preview exporting WebP copies. |
+| [Focus Grove](https://devclip-two.vercel.app/#focus) | Watch a five-minute session bloom in seconds. |
+| [Events and media](https://devclip-two.vercel.app/#events) | Check an agenda, see a reminder and change the track. |
+| [Settings](https://devclip-two.vercel.app/#settings) | Switch to a smaller bar. |
+
+The surrounding Windows desktop, messages and Explorer are simulated. A [browser bridge](demo/bridge.ts) handles native commands with in-memory data, scripted AI responses and silent media. The demos leave your clipboard, files, accounts and player alone.
 
 ## Run locally
 
-Use Node.js 24 and npm.
+Use Node.js 24 and npm. No credentials or desktop installation are needed.
 
 ~~~sh
 npm ci
 npm run dev
 ~~~
 
-Open the local URL printed by Vite. Test the mobile menu, the desktop bar, keyboard controls, and reduced-motion mode before publishing.
+The [tour player](src/components/Tour.tsx) loads a separate [desktop](demo/main.tsx) as each example enters view. The [walkthroughs](demo/tour.ts) drive the controls and cue the camera. The website and desktop have separate style sheets.
 
-## Build and deploy
+## Refresh the desktop interface
+
+1. Fetch release tags in a local DevClip checkout. Set the release tag in [sync-demo.mjs](scripts/sync-demo.mjs) and update [site.ts](src/site.ts), package versions, feature copy and FAQ.
+2. Run the following from the website directory, adjusting the checkout path.
 
 ~~~sh
+git -C ../devclip fetch --tags
+node scripts/sync-demo.mjs ../devclip
 npm run build
 npm run preview
 ~~~
 
-The existing Vercel project builds the main branch with Vite and serves **dist**. No backend or environment variables are required. The page uses React, TypeScript, Lucide icons, locally served Inter and original SVG artwork.
-
-## Release checklist
-
-1. Publish the app release with an asset named **DevClip-Setup.exe**. GitHub uses that filename for the [latest download](https://github.com/om-prakash-yadav/devclip/releases/latest/download/DevClip-Setup.exe).
-2. Update the version in [site.ts](src/site.ts), the package version and the release-specific FAQ. Keep the feature descriptions aligned with the [app README](https://github.com/om-prakash-yadav/devclip#readme).
-3. Run **node scripts/banner.mjs** to regenerate the vector README banner. It renders the focus scene locally using the same component as the website.
-4. Run the production build, review the responsive preview, then verify the deployed page and installer link.
+3. Review changes under [demo/devclip](demo/devclip), including [the source revision](demo/devclip/revision.txt). Remove obsolete files and check the browser adaptations for preview hover, focus timing, settings and keyboard focus. Keep desktop credentials out of the site.
+4. Test all nine scenarios, manual input, replay, mobile and reduced motion. Vercel publishes **dist** from **main**. Verify both HTML entry points and the [latest Windows installer](https://github.com/om-prakash-yadav/devclip/releases/latest/download/DevClip-Setup.exe) after deployment.

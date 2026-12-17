@@ -8,7 +8,7 @@ const server = await createServer({
 });
 try {
   const { Landscape } = await server.ssrLoadModule(
-    "/src/components/Landscape.tsx",
+    "/demo/devclip/components/focus/Landscape.tsx",
   );
   const tree = renderToStaticMarkup(
     createElement(Landscape, { progress: 1, paused: true }),

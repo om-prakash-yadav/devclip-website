@@ -1,141 +1,15 @@
-import { useState } from "react";
+import { Tour } from "./Tour";
 import {
-  CalendarDays,
-  Check,
   ClipboardList,
-  Link2,
-  Music2,
-  Paperclip,
-  Pin,
-  Search,
-  Settings,
-  SlidersHorizontal,
   Sparkles,
   Sprout,
-  X,
+  Images,
+  CalendarDays,
+  Settings2,
+  ArrowUpRight,
 } from "lucide-react";
-
-const clips = [
-  { icon: "Aa", text: "Design review moved to 3 PM", age: "now" },
-  { icon: <Link2 />, text: "devclip-two.vercel.app", age: "2 min" },
-  { icon: <i />, text: "#7357FF", age: "5 min" },
-  { icon: "</>", text: "npm run build", age: "12 min" },
-];
-
-export function DesktopScene() {
-  const [selected, select] = useState(0);
-  const [rewrite, setRewrite] = useState(false);
-  const [pasted, setPasted] = useState(false);
-  function paste(n: number) {
-    select(n);
-    setPasted(true);
-    setRewrite(false);
-  }
-  return (
-    <div
-      className="desktop"
-      aria-label="Interactive DevClip example with sample clips"
-    >
-      <div className="palette mock">
-        <div className="search">
-          <Search /> Search clipboard <SlidersHorizontal />
-        </div>
-        <div className="rowtitle">
-          Recent <span>Ctrl + Shift + V</span>
-        </div>
-        {clips.map((c, i) => (
-          <button
-            key={c.text}
-            aria-pressed={selected === i}
-            onClick={() => paste(i)}
-          >
-            <b>{c.icon}</b>
-            {c.text}
-            <small>{c.age}</small>
-            {!i && <Pin />}
-          </button>
-        ))}
-      </div>
-      <div className="note mock">
-        <div className="note-head">
-          <span className="avatar">JD</span>
-          <strong>Team updates</strong>
-          <span>—</span>
-          <X />
-        </div>
-        <div
-          className="note-text"
-          aria-live="polite"
-          key={selected + String(rewrite) + String(pasted)}
-        >
-          <span>
-            {rewrite
-              ? "Hi team, our design review has moved to 3 PM. See you then!"
-              : pasted
-                ? clips[selected].text
-                : "hey team, design review moved to 3pm. see you then!"}
-          </span>
-        </div>
-        <div className="note-foot">
-          <Paperclip />
-          <button
-            onClick={() => {
-              setPasted(false);
-              setRewrite(!rewrite && !pasted);
-            }}
-          >
-            {rewrite ? <Check /> : <Sparkles />}
-            {pasted
-              ? "Restore draft"
-              : rewrite
-                ? "Undo rewrite"
-                : "Rewrite with AI"}
-          </button>
-        </div>
-      </div>
-      <div className="callout">
-        Try a clip
-        <svg
-          viewBox="0 0 62 46"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2"
-        >
-          <path d="M56 2Q12 1 7 40M1 28L7 41L19 32" />
-        </svg>
-      </div>
-      <div className="dock">
-        <ClipboardList />
-        {clips.slice(0, 3).map((c, i) => (
-          <button key={c.text} onClick={() => paste(i)}>
-            <b>{c.icon}</b>
-            <span>{c.text}</span>
-          </button>
-        ))}
-        <Sprout />
-        <CalendarDays />
-        Events
-        <span className="media">
-          <Music2 /> Night Drive　 Ⅱ
-        </span>
-        <Settings />
-      </div>
-      <div className="taskbar" aria-hidden>
-        <span className="windows" />
-        <div>
-          <Search /> Search
-        </div>
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-        <small>10:32 AM</small>
-      </div>
-    </div>
-  );
-}
+import { REPO_URL } from "../site";
+import type { Story } from "../stories";
 
 export function Hero() {
   return (
@@ -146,10 +20,92 @@ export function Hero() {
         <em>always within reach.</em>
       </h1>
       <p>
-        Paste recent clips, rewrite text and manage your day from one slim bar
-        above your taskbar.
+        Watch three clips fly into a draft, or click any clip in the bar to try
+        it yourself.
       </p>
-      <DesktopScene />
+      <Tour scenes={["paste"]} />
+    </section>
+  );
+}
+
+const demos = [
+  {
+    id: "history",
+    icon: ClipboardList,
+    title: "Remember the project, forget the URL.",
+    description:
+      "Open history with Ctrl + Shift + V. Filter by type, date or pins, search for part of a link and press Enter to paste it.",
+    scenes: ["history"],
+  },
+  {
+    id: "ai",
+    icon: Sparkles,
+    title: "From a rough draft to a clear next step.",
+    description:
+      "Polish a selection in place, or open AI actions with Tab to extract tasks from copied notes. The app uses your provider key. These demos use scripted replies.",
+    scenes: ["rewrite", "tasks"],
+  },
+  {
+    id: "images",
+    icon: Images,
+    title: "Resize the batch in one go.",
+    description:
+      "Select screenshots in File Explorer. Open Image tools, adjust the scale and export copies in one of 14 formats. You can also make a PDF or ZIP.",
+    scenes: ["images"],
+  },
+  {
+    id: "focus",
+    icon: Sprout,
+    title: "Give your focus time to grow.",
+    description:
+      "Start a 5, 15, 25 or 50 minute session. Your tree grows in the bar and flowers when you finish. See a five-minute session in seconds.",
+    scenes: ["focus"],
+  },
+  {
+    id: "events",
+    icon: CalendarDays,
+    title: "Stay in the draft when the next call starts.",
+    description:
+      "Check your Google Calendar agenda, see a desktop reminder and pause your music without switching apps. Media controls depend on your Windows player.",
+    scenes: ["events", "media"],
+  },
+  {
+    id: "settings",
+    icon: Settings2,
+    title: "Make the bar feel at home.",
+    description:
+      "Choose a size, edge and monitor. The bar follows your Windows taskbar color, while the clipboard and settings use your app color.",
+    scenes: ["settings"],
+  },
+] as const;
+export function Features() {
+  return (
+    <section id="features" className="features wrap">
+      <h2>
+        See DevClip <em>in action.</em>
+      </h2>
+      <p>
+        These walkthroughs use DevClip’s real interface with a simulated Windows
+        desktop. Your clipboard, files and accounts stay untouched.
+      </p>
+      {demos.map(({ id, icon: Icon, title, description, scenes }, i) => (
+        <article id={id} key={id}>
+          <div className="copy">
+            <div>
+              <Icon />
+              {String(i + 1).padStart(2, "0")}
+            </div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {id === "events" && (
+              <a href={REPO_URL + "/blob/main/docs/google-calendar.md"}>
+                Set up Calendar <ArrowUpRight size={17} />
+              </a>
+            )}
+          </div>
+          <Tour scenes={[...scenes] as Story[]} />
+        </article>
+      ))}
     </section>
   );
 }

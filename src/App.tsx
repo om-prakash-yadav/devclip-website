@@ -1,6 +1,5 @@
-import { ContextBar } from "./components/ContextBar";
-import { Hero } from "./components/Hero";
-import { RewriteDemo } from "./components/RewriteDemo";
+import { Hero, Features } from "./components/Hero";
+
 import { Sections } from "./components/Sections";
 import { Nav, DownloadButton } from "./components/ui";
 import { RELEASES_URL, VERSION } from "./site";
@@ -17,8 +16,7 @@ export function App() {
             Free · Windows 10 &amp; 11 · x64 · v{VERSION}
           </a>
         </div>
-        <ContextBar />
-        <RewriteDemo />
+        <Features />
       </main>
       <Sections />
     </div>
