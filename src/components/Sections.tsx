@@ -52,6 +52,7 @@ export function Sections() {
       <footer className="wrap">
         <Brand />
         <div>
+          <a href="/privacy.html">Privacy policy</a>
           <a href={REPO_URL}>GitHub</a>
           <a href={REPO_URL + "#readme"}>Documentation</a>
           <a href={REPO_URL + "/issues"}>Report an issue</a>
