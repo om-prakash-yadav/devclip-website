@@ -11,24 +11,50 @@ import {
 import { REPO_URL } from "../site";
 import type { Story } from "../stories";
 
+import { DownloadButton } from "./ui";
+import { VERSION } from "../site";
+
 export function Hero() {
   return (
-    <section className="hero wrap">
-      <h1>
-        Your Windows clipboard,
-        <br />
-        <em>always within reach.</em>
-      </h1>
-      <p>
-        Watch three clips fly into a draft, or click any clip in the bar to try
-        it yourself.
-      </p>
-      <Tour scenes={["paste"]} />
+    <section className="hero wrap" id="screen">
+      <div className="intro">
+        <div className="preview-label">
+          <Sparkles size={16} /> Ask screen · Feature preview
+        </div>
+        <h1>
+          See a problem?
+          <br />
+          <em>Ask your screen.</em>
+        </h1>
+        <p>
+          Draw a box around an error, a coding challenge or a paragraph. Get an
+          explanation, a solution or the text to copy, right from your Windows
+          clipboard bar.
+        </p>
+        <div className="intro-actions">
+          <DownloadButton />
+          <a href="#paste">Try quick paste ↓</a>
+        </div>
+        <small>
+          Free for Windows 10 &amp; 11 · x64
+          <br />
+          Ask screen and new tooltips are coming after v{VERSION}.
+        </small>
+      </div>
+      <Tour scenes={["screen"]} />
     </section>
   );
 }
 
 const demos = [
+  {
+    id: "paste",
+    icon: ClipboardList,
+    title: "Three clips. One finished draft.",
+    description:
+      "Hover to preview a clip. Click to paste it at the cursor and watch it slide to the front of the bar. Shift-click to copy it for later.",
+    scenes: ["paste"],
+  },
   {
     id: "history",
     icon: ClipboardList,

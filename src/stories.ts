@@ -1,4 +1,9 @@
 export const stories = {
+  screen: [
+    "Ask screen",
+    "Solve a coding challenge on screen",
+    "Hover over the sparkle, crop the exercise and try Solve code. This tour uses a sample answer.",
+  ],
   paste: [
     "Quick paste",
     "Assemble a project update",

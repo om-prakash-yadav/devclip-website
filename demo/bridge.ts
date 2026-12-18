@@ -11,6 +11,8 @@ import type {
   RewriteMode,
   GeneralSettings,
 } from "./devclip/lib/types";
+import { sampleFrame, cancelScreen, reply, Channel } from "./screen";
+export { Channel };
 import { names, type Story } from "../src/stories";
 
 export const story: Story =
@@ -276,6 +278,9 @@ async function preview() {
   return [1920, 960, c.toDataURL().split(",")[1]];
 }
 type Args = {
+  show: boolean;
+  question: string;
+  output: Channel<string>;
   id: number;
   query: string;
   filters: ClipFilters & { since: number };
@@ -292,6 +297,15 @@ type Args = {
 };
 async function route(name: string, a: Args) {
   switch (name) {
+    case "open_screen":
+      return emit("screen", true);
+    case "screen_frame":
+      return sampleFrame();
+    case "screen_visible":
+      if (!a.show) cancelScreen();
+      return emit("screen", a.show);
+    case "ask_screen":
+      return reply(a.question, a.output);
     case "get_general_settings":
       return settings;
     case "save_general_settings":
@@ -358,6 +372,7 @@ async function route(name: string, a: Args) {
       void answer(a.request);
       return;
     case "cancel_ai_action":
+      cancelScreen();
       aiId = "";
       return;
     case "media_control":

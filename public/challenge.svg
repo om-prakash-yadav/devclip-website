@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="710" viewBox="0 0 1160 710">
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#658ef4"/><stop offset=".56" stop-color="#b6acff"/><stop offset="1" stop-color="#ffd3b7"/></linearGradient>
+<linearGradient id="pane" x2=".9" y2="1"><stop stop-color="#222942"/><stop offset="1" stop-color="#101526"/></linearGradient>
+<filter id="shade" x="-40%" y="-50%" width="180%" height="220%"><feDropShadow dy="16" stdDeviation="22" flood-color="#19154f" flood-opacity=".38"/></filter>
+</defs>
+<rect width="1160" height="710" fill="url(#sky)"/>
+<path d="M-80 620Q270 590 520 260T1280 40" stroke="#ffffff28" stroke-width="150" fill="none"/>
+<path d="M120 790Q450 720 660 390T1290 155" stroke="#ffffff30" stroke-width="84" fill="none"/>
+<g font-family="Segoe UI, sans-serif" fill="#f6f8ff">
+<rect x="78" y="84" width="970" height="436" rx="20" fill="url(#pane)" stroke="#ffffff77" filter="url(#shade)"/>
+<g fill="#97a4c2"><circle cx="111" cy="113" r="5"/><circle cx="129" cy="113" r="5"/><circle cx="147" cy="113" r="5"/></g>
+<text x="185" y="119" font-size="16" fill="#c2cce5">Practice   /   Arrays</text>
+<path d="M78 140H1048M698 140V520" stroke="#ffffff20"/>
+<text x="120" y="201" font-size="16" font-weight="600" fill="#76e4c5" letter-spacing="2">CHALLENGE   01</text>
+<text x="118" y="259" font-size="43" font-weight="700">Find the missing number</text>
+<g font-size="22" fill="#d0d8ee"><text x="120" y="309">An array contains n distinct integers from 0 to n.</text><text x="120" y="342">Return the one number that is missing.</text></g>
+<rect x="119" y="378" width="535" height="76" rx="12" fill="#080f2088" stroke="#ffffff20"/>
+<g font-family="Consolas,monospace" font-size="23"><text x="143" y="424" fill="#9ccfff">[3, 0, 1] <tspan fill="#8694b1"> → </tspan><tspan fill="#81e7c2"> 2</tspan></text>
+<text x="733" y="207" fill="#d0b4ff">def <tspan fill="#97d6ff">missing</tspan><tspan fill="#fff">(nums):</tspan></text><text x="782" y="248" fill="#8190b2"># Your solution</text></g>
+</g></svg>

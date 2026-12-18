@@ -135,6 +135,11 @@ export function Tour({ scenes }: { scenes: Story[] }) {
       data-scene={scene}
       data-mode={mode}
     >
+      {scene === "screen" && (
+        <div className="scene-label">
+          Interactive demo <span>Sample answers · No screen access</span>
+        </div>
+      )}
       <div className="tour-stage" ref={screen}>
         <div className="scene-light" />
         <div
@@ -160,7 +165,7 @@ export function Tour({ scenes }: { scenes: Story[] }) {
         <div className="transport">
           {playing && (
             <button
-              title="Stop the walkthrough and try the demo"
+              data-label="Take control"
               aria-label="Take control"
               onClick={() => send("manual")}
             >
@@ -168,7 +173,7 @@ export function Tour({ scenes }: { scenes: Story[] }) {
             </button>
           )}
           <button
-            title={"Replay " + label}
+            data-label={"Replay " + label}
             aria-label={"Replay " + label}
             onClick={() => start(scene)}
           >
@@ -176,7 +181,7 @@ export function Tour({ scenes }: { scenes: Story[] }) {
           </button>
           {document.fullscreenEnabled && (
             <button
-              title={expanded ? "Exit full screen" : "Full screen"}
+              data-label={expanded ? "Exit full screen" : "Full screen"}
               aria-label={expanded ? "Exit full screen" : "Full screen"}
               onClick={() => {
                 if (expanded) void document.exitFullscreen();

@@ -5,7 +5,7 @@ const find = (selector: string, text = "") =>
   Array.from(document.querySelectorAll<HTMLElement>(selector)).find(
     (el) => el.getClientRects().length && el.textContent?.includes(text),
   );
-const historyButton = 'button[title^="Clipboard history"]';
+const historyButton = 'button[data-tip^="Clipboard history"]';
 const search = 'input[aria-label="Search clipboard"]';
 const field = (el: HTMLInputElement | HTMLSelectElement, value: string) => {
   const proto =
@@ -37,6 +37,9 @@ export function direct() {
     if (e && !e.isTrusted) return;
     if (!stopped) {
       stopped = true;
+      document
+        .querySelector(".ask-screen[data-selecting=true] canvas")
+        ?.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true }));
       clean();
       if (e?.type === "pointerdown") {
         const settle = () => {
@@ -95,6 +98,10 @@ export function direct() {
     pointer.dataset.click = "true";
     el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     el.click();
+    if (story === "screen" && text === "Expand")
+      camera("solution", "Copy just the code or keep the whole explanation");
+    if (story === "screen" && el.dataset.tip === "Ask screen")
+      camera("review", "Review the full screen or choose a smaller area");
     await wait(320);
     delete el.dataset.demoHover;
     pointer.dataset.click = "false";
@@ -110,6 +117,52 @@ export function direct() {
   async function run() {
     await wait(450);
     switch (story) {
+      case "screen": {
+        camera("spark", "Hover over the sparkle to find Ask screen");
+        await click('[data-tip="Ask screen"]', "", 1580);
+        await click(".ask-tabs button", "Select area", 450);
+        camera("crop", "Drag around the problem to leave the rest out");
+        const canvas = await target(".ask-screen canvas");
+        const drag = (type: string, t: number) => {
+          const x = 98 + 581 * t,
+            y = 159 + 315 * t;
+          pointer.style.transform =
+            "translate(" + (x - 6) + "px," + (y - 5) + "px)";
+          canvas.dispatchEvent(
+            new PointerEvent(type, {
+              bubbles: true,
+              isPrimary: true,
+              clientX: x,
+              clientY: y,
+              pointerId: 1,
+              pointerType: "mouse",
+            }),
+          );
+        };
+        drag("pointermove", 0);
+        await wait(650);
+        drag("pointerdown", 0);
+        pointer.style.transition = "none";
+        try {
+          for (let i = 1; i <= 52; i++) {
+            await wait(18);
+            drag("pointermove", 0.5 - 0.5 * Math.cos((i * Math.PI) / 52));
+          }
+          await wait(420);
+          drag("pointerup", 1);
+        } finally {
+          pointer.style.removeProperty("transition");
+        }
+        camera("review", "Choose Solve code and check the crop");
+        await click(".ask-panel button", "Solve code", 320);
+        await click(".ask-send", "Ask Groq", 380);
+        camera("answer", "A sample answer with Python code and a test case");
+        await target(".ask-panel footer button", "Expand");
+        await click(".ask-panel footer button", "Expand");
+        await point(".ask-answer button", "Copy code", 1750);
+        await wait(1250);
+        break;
+      }
       case "paste":
         for (const [i, id] of [3, 2, 1].entries()) {
           camera(
@@ -146,7 +199,7 @@ export function direct() {
         camera("desk", "Select the draft in the message");
         await click("#selection");
         camera("bar", "Choose Rewrite in the bar");
-        await click('[title^="Rewrite with AI"]');
+        await click('[data-tip^="Rewrite with AI"]');
         camera("desk", "Watch the corrected message appear in place");
         await wait(2950);
         break;
@@ -167,7 +220,7 @@ export function direct() {
         camera("desk", "Select two screenshots in File Explorer");
         await click("#batch");
         camera("bar", "Open Image tools");
-        await click('[title^="Image tools"]');
+        await click('[data-tip^="Image tools"]');
         camera("panel", "Choose WebP and scale both files");
         const select = (await point("#image-format")) as HTMLSelectElement;
         field(select, "webp");
@@ -218,13 +271,13 @@ export function direct() {
         camera("right", "Pause the current song");
         await click(".media-play");
         camera("right", "Skip to the next track");
-        await click('button[title="Next track"]');
+        await click('button[data-tip="Next track"]');
         camera("right", "Resume without leaving the draft");
         await click(".media-play");
         break;
       case "settings":
         camera("right", "Open Settings from the bar");
-        await click('button[title="Settings"]');
+        await click('button[data-tip="Settings"]');
         camera("panel", "Review capture protection and history limits");
         await wait(1100);
         await click("#panel nav button", "Bar");

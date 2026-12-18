@@ -1,8 +1,7 @@
 import { Hero, Features } from "./components/Hero";
 
 import { Sections } from "./components/Sections";
-import { Nav, DownloadButton } from "./components/ui";
-import { RELEASES_URL, VERSION } from "./site";
+import { Nav } from "./components/ui";
 
 export function App() {
   return (
@@ -10,12 +9,6 @@ export function App() {
       <Nav />
       <main>
         <Hero />
-        <div className="installer">
-          <DownloadButton />
-          <a href={RELEASES_URL + "/latest"}>
-            Free · Windows 10 &amp; 11 · x64 · v{VERSION}
-          </a>
-        </div>
         <Features />
       </main>
       <Sections />

@@ -29,6 +29,12 @@ import { installGlass } from "./devclip/lib/glass";
 import { draft, emit, files, story, subscribe } from "./bridge";
 import { direct } from "./tour";
 import "./devclip/index.css";
+import { AskScreen } from "./devclip/components/AskScreen";
+import {
+  Tooltips,
+  BarTooltip,
+  type BarHint,
+} from "./devclip/components/Tooltips";
 import "./desktop.css";
 
 function useSignal<T>(name: string, initial: T) {
@@ -207,10 +213,10 @@ function Document() {
 function Desktop() {
   const panel = useSignal("panel", false);
 
-  const preview = useSignal<React.ComponentProps<typeof PreviewCard> | null>(
-    "preview-change",
-    null,
-  );
+  const screen = useSignal("screen", false);
+  const preview = useSignal<
+    BarHint | React.ComponentProps<typeof PreviewCard> | null
+  >("preview-change", null);
   const [revision, reset] = useState(0);
   useEffect(() => subscribe("overlay-clear", () => reset((x) => x + 1)), []);
   useEffect(() => direct(), []);
@@ -220,7 +226,17 @@ function Desktop() {
         className="desktop-space"
         onPointerDown={() => void emit("panel", false)}
       >
-        {story === "images" ? <Explorer /> : <Document />}
+        {story === "screen" ? (
+          <img
+            className="challenge"
+            src="/challenge.svg"
+            alt="Coding exercise: find the missing number in [3, 0, 1]"
+          />
+        ) : story === "images" ? (
+          <Explorer />
+        ) : (
+          <Document />
+        )}
       </div>
       <div id="panel" hidden={!panel}>
         <CommandPalette />
@@ -245,15 +261,25 @@ function Desktop() {
       <div id="app-bar">
         <BarApp />
       </div>
-      {preview && (
-        <div
-          id="preview"
-          style={{
-            left: Math.max(0, Math.min(innerWidth - 360, preview.anchor - 180)),
-          }}
-        >
-          <PreviewCard key={preview.clip.id} {...preview} />
-        </div>
+      <Tooltips bar />
+      <Tooltips bar={false} />
+      {screen && <AskScreen />}
+      {preview && "text" in preview ? (
+        <BarTooltip hint={preview} />
+      ) : (
+        preview && (
+          <div
+            id="preview"
+            style={{
+              left: Math.max(
+                0,
+                Math.min(innerWidth - 360, preview.anchor - 180),
+              ),
+            }}
+          >
+            <PreviewCard key={preview.clip.id} {...preview} />
+          </div>
+        )
       )}
       <div id="reminder">
         <ReminderWindow />

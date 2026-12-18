@@ -42,7 +42,7 @@ export function Nav() {
           onClick={() => setOpen(false)}
         >
           <a href="#features">Features</a>
-          <a href="#ai">AI writing</a>
+          <a href="#screen">Ask screen</a>
           <a href="#focus">Focus Grove</a>
           <a href="#faq">FAQ</a>
           <a href={RELEASES_URL}>Changelog</a>
