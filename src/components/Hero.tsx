@@ -8,11 +8,11 @@ import {
   Settings2,
   ArrowUpRight,
 } from "lucide-react";
-import { REPO_URL } from "../site";
+import { REPO_URL, VERSION } from "../site";
 import type { Story } from "../stories";
 
 import { DownloadButton } from "./ui";
-import { VERSION } from "../site";
+import { exampleIds } from "../examples";
 
 export function Hero() {
   return (
@@ -27,9 +27,9 @@ export function Hero() {
           <em>Ask your screen.</em>
         </h1>
         <p>
-          Draw a box around an error, a coding challenge or a paragraph. Get an
-          explanation, a solution or the text to copy, right from your Windows
-          clipboard bar.
+          Stuck on a Windows error? Draw a box around it to see what to try
+          next. Explore a chart, draft a form or solve a coding challenge from
+          the same clipboard bar.
         </p>
         <div className="intro-actions">
           <DownloadButton />
@@ -41,7 +41,7 @@ export function Hero() {
           Ask screen and new tooltips are coming after v{VERSION}.
         </small>
       </div>
-      <Tour scenes={["screen"]} />
+      <Tour scenes={exampleIds} />
     </section>
   );
 }

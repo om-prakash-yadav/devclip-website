@@ -32,23 +32,29 @@ for (const file of files) {
   mkdirSync(dirname(output), { recursive: true });
   let text = readFileSync(join(repo, file), "utf8").replaceAll("\r\n", "\n");
   if (file.endsWith("/AskScreen.tsx"))
-    text = text
-      .replace(
-        "e.currentTarget.setPointerCapture",
-        "if (e.isTrusted) e.currentTarget.setPointerCapture",
-      )
-      .replace(
-        "Only the preview and prompt go to Groq when you ask. Crop out\n                  private details first.",
-        "Demo only · Sample exercise and answers. Nothing is captured or sent.",
-      )
-      .replace(
-        'placeholder="Ask a specific question (optional)"',
-        'placeholder="Sample question" readOnly',
-      )
-      .replace(
-        "disabled={busy}\n                      onChange",
-        "disabled\n                      onChange",
-      );
+    text =
+      'import { example } from "../../screen";\n' +
+      text
+        .replace(
+          'useState("");\n  const [answer',
+          "useState<string>(example.question);\n  const [answer",
+        )
+        .replace(
+          "e.currentTarget.setPointerCapture",
+          "if (e.isTrusted) e.currentTarget.setPointerCapture",
+        )
+        .replace(
+          "Only the preview and prompt go to Groq when you ask. Crop out\n                  private details first.",
+          "Demo only · Sample screen and answers. Nothing is captured or sent.",
+        )
+        .replace(
+          'placeholder="Ask a specific question (optional)"',
+          'placeholder="Sample question" readOnly',
+        )
+        .replace(
+          "disabled={busy}\n                      onChange",
+          "disabled\n                      onChange",
+        );
   if (file.endsWith("/Tooltips.tsx"))
     text = text
       .replace(

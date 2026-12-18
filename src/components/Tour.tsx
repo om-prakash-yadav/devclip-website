@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Expand, Shrink, MousePointer2, RotateCcw, Play } from "lucide-react";
+import { examples, isExample } from "../examples";
 import { stories, type Story } from "../stories";
 
 type Mode = "opening" | "playing" | "manual" | "ended" | "failed" | "still";
@@ -9,7 +10,15 @@ export function Tour({ scenes }: { scenes: Story[] }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
-  const [scene, choose] = useState(scenes[0]);
+  const [scene, choose] = useState(
+    () =>
+      scenes.find(
+        (s) =>
+          isExample(s) &&
+          s === new URLSearchParams(location.search).get("example"),
+      ) ?? scenes[0],
+  );
+  const [reading, read] = useState(false);
   const [run, reset] = useState(0);
   const [mode, setMode] = useState<Mode>("opening");
   const [caption, say] = useState("");
@@ -18,13 +27,23 @@ export function Tour({ scenes }: { scenes: Story[] }) {
   const [inView, activate] = useState(false);
   const [expanded, expand] = useState(false);
   const [scale, zoom] = useState(1);
-  const [playingAll, sequence] = useState(true);
+  const [playingAll, sequence] = useState(
+    () =>
+      !isExample(scene) || !new URLSearchParams(location.search).has("example"),
+  );
   const [ready, loaded] = useState(false);
   const explicit = useRef(false);
 
   function start(next: Story, manual = true) {
     explicit.current = manual;
     if (manual) sequence(false);
+    if (manual && isExample(next)) {
+      const url = new URL(location.href);
+      url.searchParams.set("example", next);
+      url.hash = "screen";
+      history.replaceState(history.state, "", url);
+    }
+    read(false);
     choose(next);
     setMode("opening");
     aim("start");
@@ -111,10 +130,13 @@ export function Tour({ scenes }: { scenes: Story[] }) {
   const next =
     playingAll && index < scenes.length - 1 ? scenes[index + 1] : null;
   useEffect(() => {
-    if (mode !== "ended" || !visible || !next) return;
-    const t = setTimeout(() => start(next, false), 2200);
+    if (mode !== "ended" || !inView || !next) return;
+    const t = setTimeout(
+      () => start(next, false),
+      isExample(next) ? 7000 : 2200,
+    );
     return () => clearTimeout(t);
-  }, [mode, visible, next]);
+  }, [mode, inView, next]);
   const [label, title, summary] = stories[scene];
   const playing = mode === "playing";
   const status =
@@ -135,10 +157,27 @@ export function Tour({ scenes }: { scenes: Story[] }) {
       data-scene={scene}
       data-mode={mode}
     >
-      {scene === "screen" && (
-        <div className="scene-label">
-          Interactive demo <span>Sample answers · No screen access</span>
-        </div>
+      {isExample(scene) && (
+        <>
+          <div className="scene-label">
+            Try an example <span>Sample answers · No screen access</span>
+          </div>
+          <div
+            className="examples"
+            role="group"
+            aria-label="Ask screen examples"
+          >
+            {scenes.map((s) => (
+              <button
+                key={s}
+                aria-pressed={s === scene}
+                onClick={() => start(s)}
+              >
+                {stories[s][0]}
+              </button>
+            ))}
+          </div>
+        </>
       )}
       <div className="tour-stage" ref={screen}>
         <div className="scene-light" />
@@ -197,13 +236,34 @@ export function Tour({ scenes }: { scenes: Story[] }) {
           {status}
         </p>
       </div>
-      {scenes.length > 1 && (
+      {!isExample(scene) && scenes.length > 1 && (
         <div className="picker" role="group" aria-label="Choose a walkthrough">
           {scenes.map((s) => (
             <button key={s} aria-pressed={scene === s} onClick={() => start(s)}>
               {stories[s][0]}
             </button>
           ))}
+        </div>
+      )}
+      {isExample(scene) && !expanded && (
+        <div className="reading">
+          <button
+            aria-expanded={reading}
+            onClick={() => {
+              read(!reading);
+              sequence(false);
+            }}
+          >
+            {reading ? "Hide" : "Read"} sample answer {reading ? "−" : "+"}
+          </button>
+          {reading && (
+            <div className="takeaway">
+              <strong>{examples[scene].question}</strong>
+              {scene === "screen"
+                ? "Subtract the sum of the array from the expected total. For [3, 0, 1], the missing number is 6 − 4 = 2."
+                : examples[scene].answer.replaceAll("**", "")}
+            </div>
+          )}
         </div>
       )}
       {expanded && <p>{summary}</p>}

@@ -1,9 +1,11 @@
+import { examples, exampleIds } from "./examples";
 export const stories = {
-  screen: [
-    "Ask screen",
-    "Solve a coding challenge on screen",
-    "Hover over the sparkle, crop the exercise and try Solve code. This tour uses a sample answer.",
-  ],
+  ...(Object.fromEntries(
+    exampleIds.map((id) => [
+      id,
+      [examples[id].label, examples[id].question, examples[id].result],
+    ]),
+  ) as Record<keyof typeof examples, [string, string, string]>),
   paste: [
     "Quick paste",
     "Assemble a project update",

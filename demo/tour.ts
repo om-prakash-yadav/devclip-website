@@ -1,4 +1,6 @@
 import { emit, meetings, pause, story, tell } from "./bridge";
+import { isExample } from "../src/examples";
+import { example } from "./screen";
 import { advance } from "./clock";
 
 const find = (selector: string, text = "") =>
@@ -98,9 +100,9 @@ export function direct() {
     pointer.dataset.click = "true";
     el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     el.click();
-    if (story === "screen" && text === "Expand")
-      camera("solution", "Copy just the code or keep the whole explanation");
-    if (story === "screen" && el.dataset.tip === "Ask screen")
+    if (isExample(story) && text === "Expand")
+      camera("solution", example.result);
+    if (isExample(story) && el.dataset.tip === "Ask screen")
       camera("review", "Review the full screen or choose a smaller area");
     await wait(320);
     delete el.dataset.demoHover;
@@ -117,15 +119,22 @@ export function direct() {
   async function run() {
     await wait(450);
     switch (story) {
+      case "form":
+      case "next":
+      case "chart":
+      case "error":
       case "screen": {
+        camera("desk", example.question);
+        await wait(1550);
         camera("spark", "Hover over the sparkle to find Ask screen");
         await click('[data-tip="Ask screen"]', "", 1580);
         await click(".ask-tabs button", "Select area", 450);
-        camera("crop", "Drag around the problem to leave the rest out");
+        camera("crop", example.select);
         const canvas = await target(".ask-screen canvas");
         const drag = (type: string, t: number) => {
-          const x = 98 + 581 * t,
-            y = 159 + 315 * t;
+          const [left, top, width, height] = example.crop;
+          const x = left + width * t,
+            y = top + height * t;
           pointer.style.transform =
             "translate(" + (x - 6) + "px," + (y - 5) + "px)";
           canvas.dispatchEvent(
@@ -153,13 +162,16 @@ export function direct() {
         } finally {
           pointer.style.removeProperty("transition");
         }
-        camera("review", "Choose Solve code and check the crop");
-        await click(".ask-panel button", "Solve code", 320);
+        const task = story === "screen" ? "Solve code" : "Explain";
+        camera("review", example.question);
+        await click(".ask-panel button", task, 320);
         await click(".ask-send", "Ask Groq", 380);
-        camera("answer", "A sample answer with Python code and a test case");
+        camera("answer", "Read the sample answer, then expand it");
         await target(".ask-panel footer button", "Expand");
         await click(".ask-panel footer button", "Expand");
-        await point(".ask-answer button", "Copy code", 1750);
+        if (story === "screen")
+          await point(".ask-answer button", "Copy code", 1750);
+        else await point(".ask-panel footer button", "Copy answer", 2350);
         await wait(1250);
         break;
       }

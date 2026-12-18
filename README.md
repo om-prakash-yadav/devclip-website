@@ -4,7 +4,7 @@
 
 **See a problem? Ask your screen.**
 
-[![Select a coding exercise and choose Solve code in the Ask screen preview](public/ask-screen.png)](https://devclip-two.vercel.app/#screen)
+[![Select a coding exercise and choose Solve code in the Ask screen preview](public/ask-screen.png)](https://devclip-two.vercel.app/?example=screen)
 
 [Open the live tour](https://devclip-two.vercel.app/) · [Desktop source](https://github.com/om-prakash-yadav/devclip) · [Windows releases](https://github.com/om-prakash-yadav/devclip/releases)
 
@@ -12,7 +12,7 @@
 
 ## From a hover to a working example
 
-The [opening walkthrough](https://devclip-two.vercel.app/#screen) zooms in on the sparkle in the Windows bar. Watch the pointer select a coding problem, then follow the answer from a one-line idea to a Python function. Click inside the demo to take over and try **Explain**, **Solve code** or **Read text**.
+The [coding walkthrough](https://devclip-two.vercel.app/?example=screen) zooms in on the sparkle in the Windows bar. Watch the pointer select a coding problem, then follow the answer from a one-line idea to a Python function. Click inside the demo to take over and try **Explain**, **Solve code** or **Read text**.
 
 | Hover on the bar | Expand the solution |
 | --- | --- |
@@ -20,13 +20,24 @@ The [opening walkthrough](https://devclip-two.vercel.app/#screen) zooms in on th
 
 These images come from the browser demo. The tour uses a sample screen and scripted answers. It never reads your display or calls Groq. The Windows v0.2.1 installer does not include Ask screen or the new tooltips.
 
-## Ten ways to try DevClip
+## Four more screens to try
+
+| Example | What to look for |
+| --- | --- |
+| [Windows app error](https://devclip-two.vercel.app/?example=error) | Keep an edited spreadsheet safe when another app has the file open. |
+| [Store analytics](https://devclip-two.vercel.app/?example=chart) | Compare orders and visits to spot a drop in conversion. |
+| [Next steps](https://devclip-two.vercel.app/?example=next) | Fix a day/month mismatch before importing contacts. |
+| [Design request](https://devclip-two.vercel.app/?example=form) | Turn a brief into suggested field values and flag the missing approver. |
+
+Choose a scene to stay on it or use **Read sample answer** to see the response at page size. The form example suggests values without submitting anything.
+
+## How the walkthroughs work
 
 The tour uses [DevClip v0.2.1](https://github.com/om-prakash-yadav/devclip/tree/v0.2.1/src) with preview components from the desktop development build. Follow the animated pointer or click a control to take over. Replay resets the sample desktop. Reduced motion leaves playback up to you.
 
 | Walkthrough | Try it |
 | --- | --- |
-| [Ask screen](https://devclip-two.vercel.app/#screen) | Drag around the challenge and review the selected area. |
+| [Ask screen · Code](https://devclip-two.vercel.app/?example=screen) | Drag around the challenge and review the selected area. |
 | [Quick paste](https://devclip-two.vercel.app/#paste) | Hover over a clip, paste it into a project update and see it move to the front. |
 | [History](https://devclip-two.vercel.app/#history) | Filter for links and recover a GitHub URL. |
 | [Rewrite and AI actions](https://devclip-two.vercel.app/#ai) | Polish a draft or turn meeting notes into a checklist. |
@@ -61,4 +72,4 @@ npm run preview
 ~~~
 
 3. Review changes under [demo/devclip](demo/devclip), including [the source revision](demo/devclip/revision.txt). Remove obsolete files and check the browser adaptations for preview hover, focus timing, settings and keyboard focus. Keep desktop credentials out of the site.
-4. Test all ten scenarios, manual input, replay, mobile and reduced motion. Vercel publishes **dist** from **main**. Verify both HTML entry points and the [latest Windows installer](https://github.com/om-prakash-yadav/devclip/releases/latest/download/DevClip-Setup.exe) after deployment.
+4. Test all fourteen scenarios, manual input, replay, mobile and reduced motion. Vercel publishes **dist** from **main**. Verify both HTML entry points and the [latest Windows installer](https://github.com/om-prakash-yadav/devclip/releases/latest/download/DevClip-Setup.exe) after deployment.

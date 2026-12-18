@@ -1,3 +1,4 @@
+import { example } from "../../screen";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { api, errorMessage } from "../lib/api";
@@ -117,7 +118,7 @@ export function AskScreen() {
   const [image, setImage] = useState("");
   const [task, setTask] = useState<Task>("Explain");
   const [language, setLanguage] = useState("Auto");
-  const [question, ask] = useState("");
+  const [question, ask] = useState<string>(example.question);
   const [answer, write] = useState("");
   const [busy, wait] = useState(false);
   const [error, fail] = useState("");
@@ -370,7 +371,7 @@ export function AskScreen() {
                   )}
                 </form>
                 <small>
-                  Demo only · Sample exercise and answers. Nothing is captured or sent.
+                  Demo only · Sample screen and answers. Nothing is captured or sent.
                 </small>
               </div>
             </>

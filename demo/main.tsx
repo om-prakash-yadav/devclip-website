@@ -36,6 +36,8 @@ import {
   type BarHint,
 } from "./devclip/components/Tooltips";
 import "./desktop.css";
+import { isExample } from "../src/examples";
+import { example } from "./screen";
 
 function useSignal<T>(name: string, initial: T) {
   const [value, set] = useState(initial);
@@ -226,12 +228,8 @@ function Desktop() {
         className="desktop-space"
         onPointerDown={() => void emit("panel", false)}
       >
-        {story === "screen" ? (
-          <img
-            className="challenge"
-            src="/challenge.svg"
-            alt="Coding exercise: find the missing number in [3, 0, 1]"
-          />
+        {isExample(story) ? (
+          <img className="challenge" src={example.image} alt={example.text} />
         ) : story === "images" ? (
           <Explorer />
         ) : (

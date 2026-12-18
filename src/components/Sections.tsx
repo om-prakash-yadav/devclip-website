@@ -5,7 +5,7 @@ import { VERSION, REPO_URL, RELEASES_URL } from "../site";
 const faq = [
   [
     "Can I use Ask screen today?",
-    "Try the interactive preview here with a sample exercise and scripted replies. The current Windows installer does not include Ask screen yet. In the development build, add your Groq key, review the capture and choose Ask Groq to send the preview and prompt. Crop out private information first.",
+    "Try the interactive preview here with five sample screens and scripted replies. The current Windows installer does not include Ask screen yet. In the development build, add your Groq key, review the capture and choose Ask Groq to send the preview and prompt. Crop out private information first.",
   ],
   [
     "Is DevClip free?",
